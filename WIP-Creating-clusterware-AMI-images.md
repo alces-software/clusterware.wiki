@@ -16,7 +16,18 @@ rm -rf /var/lib/cloud/
 mkdir /var/lib/cloud
 rm -fv /etc/ssh/ssh_host_*
 rm -rf /home/centos/*
-echo 'manage_etc_hosts: localhost' >> /etc/cloud/cloud.cfg
+cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
+# The following lines are desirable for IPv4 capable hosts
+127.0.0.1 ${fqdn} ${hostname}
+127.0.0.1 localhost.localdomain localhost
+127.0.0.1 localhost4.localdomain4 localhost4
+
+# The following lines are desirable for IPv6 capable hosts
+::1 ${fqdn} ${hostname}
+::1 localhost.localdomain localhost
+::1 localhost6.localdomain6 localhost6
+EOF
+echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
 yum clean all
 history -c
 ```
