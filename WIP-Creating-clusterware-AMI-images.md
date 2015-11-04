@@ -3,34 +3,22 @@
 ```
 yum -y update
 yum -y install vim
- export alces_OS=el6
-  export alces_DISABLE_SPINNER=true
-  curl -sL http://git.io/clusterware-installer | /bin/bash
-  PATH=/opt/clusterware/bin:$PATH
-  alces handler enable clusterable
-  alces handler enable cluster-gridware
-  alces handler enable cluster-nfs
-  alces handler enable cluster-sge
-  alces handler enable taskable
-  alces session enable gnome
+export alces_OS=el6
+curl -sL http://git.io/clusterware-installer | /bin/bash
+PATH=/opt/clusterware/bin:$PATH
+alces handler enable clusterable
+alces handler enable cluster-gridware
+alces handler enable cluster-nfs
+alces handler enable cluster-sge
+alces handler enable taskable
+alces session enable gnome
 rm -rf /var/lib/cloud/
 mkdir /var/lib/cloud
 rm -fv /etc/ssh/ssh_host_*
 rm -rf /home/centos/*
+echo 'manage_etc_hosts: localhost' >> /etc/cloud/cloud.cfg
 yum clean all
 history -c
-
-cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
-# The following lines are desirable for IPv4 capable hosts
-127.0.0.1 ${fqdn} ${hostname}
-127.0.0.1 localhost.localdomain localhost
-127.0.0.1 localhost4.localdomain4 localhost4
-
-# The following lines are desirable for IPv6 capable hosts
-::1 ${fqdn} ${hostname}
-::1 localhost.localdomain localhost
-::1 localhost6.localdomain6 localhost6
-EOF
 ```
 
 # userdata.master
@@ -38,15 +26,12 @@ EOF
 #cloud-config
 hostname: login1
 fqdn: login1.mycluster.alces.network
-manage_etc_hosts: true
 write_files:
 - content: |
     cluster:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
       role: 'master'
-      tags:
-        foo: bar
-      quorum: 4
+      quorum: 3
       service_url: https://flight.alces-software.com
     instance:
       users:
@@ -59,6 +44,12 @@ write_files:
           - admins:388
         ssh_public_key: |
           ssh-rsa XXX
+      - username: markt
+        groups:
+          - gridware
+          - admins:388
+        ssh_public_key: |
+          ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC+0G7pJYXeKfcIFYmpzAQYWNI5kSiVQItfbnChcgb3IOF0qtJpm0gxsNvU1tu8LA0toswV11c/XQ76yREeBi7W50fOtpxgElKbfQO5YxMGteH/JSU/I/vilJC5IlGLYk1YCauMAfMNaizShF/taVpAtThL5z/FzhO48wlGvE34gexyLck1+Uc8gjpEEHSFnoeyAzALJw6OHM6sOroEZ1pUeJfgKD6DbLS9cxj5BLSWwShS7f37m9X8HYFuxt+ywV+f0KtXaaTYKbcbU9uzJ+wmxV35EKgWi6yhIXyIU85pk3hpJQ5F9RSU2B/flgbkLDnycpLNi8H0l4M4bnfEZMYP markt
   owner: root:root
   path: /opt/clusterware/etc/config.yml
   permissions: '0644'
@@ -69,7 +60,6 @@ write_files:
 #cloud-config
 hostname: node01
 fqdn: node01.mycluster.alces.network
-manage_etc_hosts: true
 write_files:
 - content: |
     cluster:
@@ -77,8 +67,8 @@ write_files:
       role: 'slave'
       master: '10.70.1.239'
       tags:
-        foo: bar
-      quorum: 4
+        sge: compute
+      quorum: 3
       service_url: https://flight.alces-software.com
     instance:
       users:
@@ -90,7 +80,13 @@ write_files:
           - gridware
           - admins:388
         ssh_public_key: |
-          ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEAxOnS0K1/YsHERk1y3I2SKxT2fHM3IJzYtoTpxbRWz2zKP8Zi1P1jLBYoj86EI8GV1KpQN/gi/OHcPiJ1t9vXHlvNsJjX+JOe5/vGWAPk6xG+Pa/jHP6vUQ8FJB1X3S0UcKaPUzkILXsX+Pqs7eIjOGstVcRZ/vLYKzgvnDqSEpwjn5orpViSHFdZlozHX81iMsc5InMbsP2vRyUnSdyRhRV/5fQr/pUV2I4DRIjs+aocyfBi0EkhMP2h6OoXt0rBAJg++QVtjM9B6VoVsV4zRacrAJuWZ3x8OZa56SS7Xe04mtSizeWGAeptECfDkAdJAa8hF1p9yvw8cJfEzze7Uw== markt
+          ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEAxOnS0K1/YsHERk1y3I2SKxT2fHM3IJzYtoTpxbRWz2zKP8Zi1P1jLBYoj86EI8GV1KpQN/gi/OHcPiJ1t9vXHlvNsJjX+JOe5/vGWAPk6xG+Pa/jHP6vUQ8FJB1X3S0UcKaPUzkILXsX+Pqs7eIjOGstVcRZ/vLYKzgvnDqSEpwjn5orpViSHFdZlozHX81iMsc5InMbsP2vRyUnSdyRhRV/5fQr/pUV2I4DRIjs+aocyfBi0EkhMP2h6OoXt0rBAJg++QVtjM9B6VoVsV4zRacrAJuWZ3x8OZa56SS7Xe04mtSizeWGAeptECfDkAdJAa8hF1p9yvw8cJfEzze7Uw== steve
+      - username: markt
+        groups:
+          - gridware
+          - admins:388
+        ssh_public_key: |
+          ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC+0G7pJYXeKfcIFYmpzAQYWNI5kSiVQItfbnChcgb3IOF0qtJpm0gxsNvU1tu8LA0toswV11c/XQ76yREeBi7W50fOtpxgElKbfQO5YxMGteH/JSU/I/vilJC5IlGLYk1YCauMAfMNaizShF/taVpAtThL5z/FzhO48wlGvE34gexyLck1+Uc8gjpEEHSFnoeyAzALJw6OHM6sOroEZ1pUeJfgKD6DbLS9cxj5BLSWwShS7f37m9X8HYFuxt+ywV+f0KtXaaTYKbcbU9uzJ+wmxV35EKgWi6yhIXyIU85pk3hpJQ5F9RSU2B/flgbkLDnycpLNi8H0l4M4bnfEZMYP markt
   owner: root:root
   path: /opt/clusterware/etc/config.yml
   permissions: '0644'
