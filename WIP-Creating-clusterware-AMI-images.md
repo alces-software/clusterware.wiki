@@ -3,7 +3,16 @@
 ```
 yum -y update
 yum -y install vim
-curl -sL http://git.io/clusterware-installer | sudo alces_OS=el6 /bin/bash
+ export alces_OS=el6
+  export alces_DISABLE_SPINNER=true
+  curl -sL http://git.io/clusterware-installer | /bin/bash
+  PATH=/opt/clusterware/bin:$PATH
+  alces handler enable clusterable
+  alces handler enable cluster-gridware
+  alces handler enable cluster-nfs
+  alces handler enable cluster-sge
+  alces handler enable taskable
+  alces session enable gnome
 rm -rf /var/lib/cloud/
 mkdir /var/lib/cloud
 rm -fv /etc/ssh/ssh_host_*
