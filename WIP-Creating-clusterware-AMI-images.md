@@ -1,4 +1,4 @@
-#WIP commands run on clean Centos 6 (with updates) HVM image to create base clusterware test AMI
+#commands run on clean Centos 6 (with updates) HVM image to create base clusterware test AMI
 
 ```
 yum -y update
