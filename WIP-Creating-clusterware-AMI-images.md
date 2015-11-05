@@ -28,6 +28,7 @@ cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
 ::1 localhost6.localdomain6 localhost6
 EOF
 echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
+sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' /etc/selinux/config
 yum clean all
 history -c
 ```
