@@ -32,7 +32,6 @@ cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
 ::1 localhost6.localdomain6 localhost6
 EOF
 echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
-echo 'preserve_hostname: true' >> /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
 yum clean all
 ```
