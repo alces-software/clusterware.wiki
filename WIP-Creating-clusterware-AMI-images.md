@@ -1,6 +1,10 @@
-#commands run on clean Centos 6 (with updates) HVM image to create base clusterware test AMI
+# Create a basic CentOS 6 AMI with Alces Clusterware incorporated
 
-```
+## Provision the AMI
+
+Run the following commands on a clean "Centos 6 (with updates) HVM" AMI to create a simple cluster-capable AMI incorporating Alces Clusterware:
+
+```bash
 yum -y update
 yum -y install vim
 export alces_OS=el6
@@ -30,11 +34,24 @@ EOF
 echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
 yum clean all
-history -c
 ```
 
-# userdata.master
+This script is available as a [gist](https://gist.githubusercontent.com/mjtko/46da10e544e1611d296f) which can be executed with the one-shot command:
+
+```bash
+curl https://gist.githubusercontent.com/mjtko/46da10e544e1611d296f/raw/provision.sh | bash
 ```
+
+Finally, clear up all history:
+```bash
+history -c
+logout
+```
+
+# Example user data for launching instances
+
+## userdata.master
+```yaml
 #cloud-config
 hostname: login1
 fqdn: login1.mycluster.alces.network
@@ -67,8 +84,8 @@ write_files:
   permissions: '0644'
 ```
 
-# userdata.slave
-```
+## userdata.slave
+```yaml
 #cloud-config
 hostname: node01
 fqdn: node01.mycluster.alces.network
