@@ -59,9 +59,17 @@ write_files:
 - content: |
     cluster:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
+      name: 'mycluster'
       role: 'master'
       quorum: 3
       service_url: https://flight.alces-software.com
+      gridware:
+        depots:
+        - name: benchmark
+          url: https://s3-eu-west-1.amazonaws.com/packages.alces-software.com/depots/benchmark
+        - name: chem
+          url: https://s3-eu-west-1.amazonaws.com/packages.alces-software.com/depots/chem
+          disabled: true
     instance:
       users:
       - username: steve
@@ -81,7 +89,7 @@ write_files:
           ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC+0G7pJYXeKfcIFYmpzAQYWNI5kSiVQItfbnChcgb3IOF0qtJpm0gxsNvU1tu8LA0toswV11c/XQ76yREeBi7W50fOtpxgElKbfQO5YxMGteH/JSU/I/vilJC5IlGLYk1YCauMAfMNaizShF/taVpAtThL5z/FzhO48wlGvE34gexyLck1+Uc8gjpEEHSFnoeyAzALJw6OHM6sOroEZ1pUeJfgKD6DbLS9cxj5BLSWwShS7f37m9X8HYFuxt+ywV+f0KtXaaTYKbcbU9uzJ+wmxV35EKgWi6yhIXyIU85pk3hpJQ5F9RSU2B/flgbkLDnycpLNi8H0l4M4bnfEZMYP markt
   owner: root:root
   path: /opt/clusterware/etc/config.yml
-  permissions: '0644'
+  permissions: '0640'
 ```
 
 ## userdata.slave
@@ -93,6 +101,7 @@ write_files:
 - content: |
     cluster:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
+      name: 'mycluster'
       role: 'slave'
       master: '10.70.1.239'
       tags:
@@ -118,5 +127,5 @@ write_files:
           ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC+0G7pJYXeKfcIFYmpzAQYWNI5kSiVQItfbnChcgb3IOF0qtJpm0gxsNvU1tu8LA0toswV11c/XQ76yREeBi7W50fOtpxgElKbfQO5YxMGteH/JSU/I/vilJC5IlGLYk1YCauMAfMNaizShF/taVpAtThL5z/FzhO48wlGvE34gexyLck1+Uc8gjpEEHSFnoeyAzALJw6OHM6sOroEZ1pUeJfgKD6DbLS9cxj5BLSWwShS7f37m9X8HYFuxt+ywV+f0KtXaaTYKbcbU9uzJ+wmxV35EKgWi6yhIXyIU85pk3hpJQ5F9RSU2B/flgbkLDnycpLNi8H0l4M4bnfEZMYP markt
   owner: root:root
   path: /opt/clusterware/etc/config.yml
-  permissions: '0644'
+  permissions: '0640'
 ```
