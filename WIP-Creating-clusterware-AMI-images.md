@@ -11,6 +11,7 @@ export alces_OS=el6
 curl -sL http://git.io/clusterware-installer | /bin/bash
 PATH=/opt/clusterware/bin:$PATH
 alces handler enable clusterable
+alces handler enable clusterware-aws-compat
 alces handler enable cluster-gridware
 alces handler enable cluster-nfs
 alces handler enable cluster-sge
