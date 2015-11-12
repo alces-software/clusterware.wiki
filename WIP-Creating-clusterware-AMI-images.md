@@ -71,6 +71,8 @@ write_files:
         - name: chem
           url: https://s3-eu-west-1.amazonaws.com/packages.alces-software.com/depots/chem
           disabled: true
+      aws_access_key: AKIAI43FYI4AL2PFHJ3A
+      aws_secret_key: <SECRET>
     instance:
       users:
       - username: steve
@@ -104,11 +106,12 @@ write_files:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
       name: 'mycluster'
       role: 'slave'
-      master: '10.70.1.239'
       tags:
         sge: compute
       quorum: 3
       service_url: https://flight.alces-software.com
+      aws_access_key: AKIAI43FYI4AL2PFHJ3A
+      aws_secret_key: <SECRET>
     instance:
       users:
       - username: steve
