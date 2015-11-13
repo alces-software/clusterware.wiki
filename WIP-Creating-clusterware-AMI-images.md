@@ -34,6 +34,7 @@ cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
 EOF
 echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
+chkconfig NetworkManager off
 yum clean all
 ```
 
