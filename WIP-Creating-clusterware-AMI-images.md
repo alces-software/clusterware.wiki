@@ -61,8 +61,11 @@ write_files:
 - content: |
     cluster:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
+      token: '8R0c6lyMG1pJGP/wzg8dHA=='
       name: 'mycluster'
       role: 'master'
+      tags:
+        scheduler_roles: ':master:compute:'
       quorum: 3
       service_url: https://flight.alces-software.com
       gridware:
@@ -105,10 +108,11 @@ write_files:
 - content: |
     cluster:
       uuid: '7b4249e8-637a-11e5-a343-7831c1c0e63c'
+      token: '8R0c6lyMG1pJGP/wzg8dHA=='
       name: 'mycluster'
       role: 'slave'
       tags:
-        sge: compute
+        scheduler_roles: ':compute:'
       quorum: 3
       service_url: https://flight.alces-software.com
       aws_access_key: AKIAI43FYI4AL2PFHJ3A
