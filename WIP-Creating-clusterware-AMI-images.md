@@ -77,6 +77,7 @@ write_files:
           disabled: true
       aws_access_key: AKIAI43FYI4AL2PFHJ3A
       aws_secret_key: <SECRET>
+      aws_zone_name: cluster
     instance:
       users:
       - username: steve
@@ -117,6 +118,7 @@ write_files:
       service_url: https://flight.alces-software.com
       aws_access_key: AKIAI43FYI4AL2PFHJ3A
       aws_secret_key: <SECRET>
+      aws_zone_name: cluster
     instance:
       users:
       - username: steve
