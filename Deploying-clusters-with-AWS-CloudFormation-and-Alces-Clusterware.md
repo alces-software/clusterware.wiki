@@ -1,5 +1,5 @@
 #Deploy an Alces Clusterware research environment using AWS CloudFormation
-The following steps will provide you with an Alces Clusterware SGE cluster complete with Gridware applications using AWS. The cluster is comprised of a single user accessible login node and 5 compute nodes, with customisable instance types.
+The following steps will provide you with an Alces Clusterware SGE cluster complete with Gridware applications and all required AWS networking services. The cluster is comprised of a single user accessible login node and 5 compute nodes, with customisable instance types.
 
 **Prerequisites**
 * An AWS account/user with permissions to create additional IAM users
