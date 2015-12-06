@@ -1,6 +1,10 @@
 #Deploy an Alces Clusterware research environment using AWS CloudFormation
 The following steps will provide you with an Alces Clusterware SGE cluster complete with Gridware applications using AWS. The cluster is comprised of a single user accessible login node and 5 compute nodes, with customisable instance types.
 
+**Prerequisites**
+* An AWS account/user with permissions to create additional IAM users
+* Access to an Alces Clusterware AMI
+
 The following CloudFormation stack file is used in both deployment methods, download the below stack file to your workstation: 
 
 ```
@@ -29,3 +33,5 @@ https://gist.githubusercontent.com/vlj91/c2d257d575bf8be02bc4/raw/64e40263d6d78e
 `NetworkCIDR` | Enter the IP address range of your workstation IP to limit access to the environment - leave default if unknown
 
 Click `Next`, and `Next` again to begin creating your stack. Once complete - the `Outputs` tab will display the cluster login nodes public IP address. 
+
+##Deploying via AWS CLI tools
