@@ -35,3 +35,26 @@ https://gist.githubusercontent.com/vlj91/c2d257d575bf8be02bc4/raw/64e40263d6d78e
 Click `Next`, and `Next` again to begin creating your stack. Once complete - the `Outputs` tab will display the cluster login nodes public IP address. 
 
 ##Deploying via AWS CLI tools
+1. Obtain the AWS CLI tools: http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html
+2. Note the location of the previously saved `stack.json` file
+3. From the command-line, run the following command - editing the settings - to begin deploying the stack
+
+```bash
+stackfile=/home/testuser/stack.json
+aws cloudformation create-stack \
+    --stack-name cluster1 \
+    --on-failure ROLLBACK \
+    --capabilities CAPABILITY_IAM \
+    --template-body file:///$stackfile \
+    --parameters \
+      ParameterKey=ClusterName,ParameterValue="awscluster" \
+      ParameterKey=ClusterUUID,ParameterValue="11111111-2222-3333-444444444444" \
+      ParameterKey=ClusterwareToken,ParameterValue="1A0a1aaAA1aAAA/aaa1aAA==" \
+      ParameterKey=ClusterUser,ParameterValue="alces" \
+      ParameterKey=ClusterUserKey,ParameterValue="ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDZzUmsgywX4nsvpviq2aqnDX4kSgGF8nWjUMvD7KRV4uuOhtR56dgHwBSXne0PrR+KMmFt8ExH9valnZqYnL6sTG3vB8sFtdXrnXmx+1DjgqWc4Liq3RehJ589K1x8U6692Zoc9ecNZHd/I+r0SPUf2PGypFc4G28BPee/qdIuDDFSu4TWQv2E+f1mv14qRYQK9p7E+f+8UBJ2EBLmAwOeKV+uVGUtSZQvl8nTZDONzY88qHDHpjwu5zbk4l0pDXznNY3tO7A4TMnhoKr0I1Q0KX6I/S11Jq52pubfPlmq4Xdcefg0Ou0M7NXozhsgEhM5KYTs/qkNrMCXTPJLGSbL clouduser" \
+      ParameterKey=InstanceType,ParameterValue="t2.small" \
+      ParameterKey=AdminKey,ParameterValue="alces-aws" \
+      ParameterKey=ComputeType,ParameterValue="t2.large" \
+      ParameterKey=ClusterwareDepots,ParameterValue="chemistry" \
+      ParameterKey=NetworkCIDR,ParameterValue="0.0.0.0/0"
+```
