@@ -1,1 +1,31 @@
 #Deploy an Alces Clusterware research environment using OpenStack Heat
+The following steps will provide you with an Alces Clusterware SGE cluster complete with Gridware applications and all required OpenStack networking services. The cluster is comprised of a single user accessible login node and 5 compute nodes, with customisable compute node instance types.
+
+**Prerequisites**
+* An OpenStack user with appropriate permissions/resource quota to create networks and virtual machines
+* Access to an Alces Clusterware image
+
+The following Heat template file is used in both deployment methods, download the below heat file to your workstation: 
+
+```
+https://gist.githubusercontent.com/vlj91/
+```
+
+##Deploying via OpenStack web interface
+1. Navigate to the OpenStack dashboard
+2. Navigate to `Orchestration->Stacks`
+3. Click the `Launch Stack` button
+4. Select the previously downloaded `.yaml` file
+5. Leave the Environment file blank
+6. Complete the form with the following options: 
+
+**Setting** | **Description**
+--- | --- 
+**Rollback enabled** | Select yes
+**`cluster_name`** | Set a name for the environment
+**`cluster_type`** | Select el6 or el7 variant
+**`user_key`** | Enter the name of a valid OpenStack key-pair
+**`compute_number`** | Select the number of compute nodes to deploy
+**`compute_flavour`** | Select the instance type for the deployed compute nodes
+
+When the stack has finished creating - the *Outputs* section will provide you withe login nodes public network IP address, used for user access together with the previously defined key-pair.
