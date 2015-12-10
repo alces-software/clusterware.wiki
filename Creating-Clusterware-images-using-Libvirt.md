@@ -69,6 +69,7 @@ virt-install --connect=qemu:///system \
 ###CentOS 6 configuration
 
 ```bash
+chkconfig firstboot off
 yum install -y http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 yum install -y cloud-utils cloud-init parted git
 cd /tmp
