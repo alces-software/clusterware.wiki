@@ -110,7 +110,7 @@ echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
 chkconfig NetworkManager off
 yum clean all
-passwd -d root
+passwd -l root
 echo "PermitRootLogin no" >> /etc/ssh/sshd_config
 history -c
 shutdown -h now
@@ -153,7 +153,7 @@ echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
 chkconfig NetworkManager off
 yum clean all
-passwd -d root
+passwd -l root
 echo "PermitRootLogin no" >> /etc/ssh/sshd_config
 history -c
 shutdown -h now
