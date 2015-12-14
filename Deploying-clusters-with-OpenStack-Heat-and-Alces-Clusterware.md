@@ -29,3 +29,15 @@ https://gist.githubusercontent.com/vlj91/5e9d4b266726c340c0b2/raw/fd4be3ad9ca407
 **`compute_flavour`** | Select the instance type for the deployed compute nodes
 
 When the stack has finished creating - the *Outputs* section will provide you withe login nodes public network IP address, used for user access together with the previously defined key-pair.
+
+##Deploying via command-line
+Once authenticated to Keystone - run the following command, customising any user parameters, to deploy the stack: 
+
+```bash
+heat stack-create \
+  -u https://raw.githubusercontent.com/alces-software/clusterware-deployment-methods/master/openstack-heat/openstack-cluster.yaml \
+  -t 60 \
+  --enable-rollback \
+  -P cluster_name=hpc1,cluster_user=alces-cluster,cluster_user_key="ssh-rsa 1234 user@local",admin_key=alces,cluster_type=clusterware-el6,compute_number=3,compute_flavour=m1.small \
+  stack1
+```
