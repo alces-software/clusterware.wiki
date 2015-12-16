@@ -1,8 +1,8 @@
 **Alces Clusterware** - A set of tools and conventions for improving the ease of use of HPC facilities -- within both traditional clusters and HPC cloud images.
 
-1. [What is Clusterware?](#)
-2. [Who is Clusterware for?](#)
-3. [What problem does Clusterware solve?](#)
+1. [What is Clusterware?](#what-is-clusterware)
+2. [Who is Clusterware for?](#who-is-clusterware-for)
+3. [What problem does Clusterware solve?](#what-problem-does-clusterware-solve)
 
 ##What is Clusterware?
 Clusterware has been designed from the ground up with modern day technologies in mind to simplify the deployment and usage of research compute environments, linking many simple but powerful tools together. 
@@ -20,10 +20,10 @@ Through the tools Clusterware provides, installation and configuration of popula
 Using the Clusterware tools - administrators and researchers can tailor environments to their own usage requirements without affecting other users and researchers. 
 
 ###Usability guides
-1. [Clusterware environment user guide](#)
-2. [Clusterware components: Alces Gridware](#)
-3. [Clusterware components: Modules](#)
-4. [Clusterware services: Gridscheduler compute cluster](#)
+1. [Clusterware environment user guide](https://www.gitbook.com/book/alces-software/clusterware-environment-user-guide/details)
+2. [Clusterware components: Alces Gridware](https://www.gitbook.com/book/alces-software/clusterware-components-gridware-guide/details)
+3. [Clusterware components: Modules](https://www.gitbook.com/book/alces-software/clusterware-components-modules/details)
+4. [Clusterware services: Gridscheduler compute cluster](https://www.gitbook.com/book/alces-software/clusterware-services-gridscheduler-user-guide/details)
 5. [Clusterware services: Galaxy compute cluster](#)
 
 ###Deployment guides
