@@ -78,6 +78,12 @@ cd linux-rootfs-resize
 ./install
 # add a new line under cloud_init_modules in /etc/cloud/cloud.cfg: 
 #- resolv-conf
+cat << EOF >> /etc/cloud/cloud.cfg
+growpart:
+  mode: auto
+  devices: ['/']
+  ignore_growroot_disabled: false
+EOF
 echo "NOZEROCONF=yes" >> /etc/sysconfig/network
 yum -y update
 yum -y install vim
