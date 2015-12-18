@@ -13,6 +13,7 @@ PATH=/opt/clusterware/bin:$PATH
 alces handler enable clusterable
 alces handler enable clusterware-aws-compat
 alces handler enable cluster-gridware
+alces handler enable session-firewall
 alces handler enable cluster-nfs
 alces handler enable cluster-sge
 alces handler enable taskable
