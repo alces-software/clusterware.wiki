@@ -1,6 +1,6 @@
 * [Home](#)
-* [Environment: user guide](https://www.gitbook.com/book/alces-software/clusterware-environment-user-guide/details)
-* [Components: Alces Gridware user guide](https://www.gitbook.com/book/alces-software/clusterware-components-gridware-guide/details)
-* [Components: Modules user guide](https://www.gitbook.com/book/alces-software/clusterware-components-modules/details)
-* [Services: Gridscheduler compute cluster user guide](https://www.gitbook.com/book/alces-software/clusterware-services-gridscheduler-user-guide/details)
-* [Services: Galaxy compute cluster user guide](#)
+* <a href="https://www.gitbook.com/book/alces-software/clusterware-environment-user-guide/content/" target="_blank">Environment: user guide</a>
+* <a href="https://www.gitbook.com/book/alces-software/clusterware-components-gridware-guide/content/" target="_blank">Components: Alces Gridware user guide</a>
+* <a href="https://www.gitbook.com/book/alces-software/clusterware-components-modules/content/" target="_blank">Components: Modules user guide</a>
+* <a href="https://alces-software.gitbooks.io/clusterware-components-gridware-guide/content/" target="_blank">Services: Gridscheduler compute cluster user guide</a>
+* <a href="#" target="_blank">Clusterware services: Galaxy compute cluster</a>
