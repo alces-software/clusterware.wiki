@@ -22,6 +22,9 @@ rm -rf /var/lib/cloud/
 mkdir /var/lib/cloud
 rm -fv /etc/ssh/ssh_host_*
 rm -rf /home/centos/*
+rm -rf /home/centos/.ssh
+rm -rf /root/*
+rm -rf /root/.ssh
 cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
 # The following lines are desirable for IPv4 capable hosts
 127.0.0.1 ${fqdn} ${hostname}
