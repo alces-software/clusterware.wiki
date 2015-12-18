@@ -22,7 +22,7 @@ Through the tools Clusterware provides, installation and configuration of popula
 Using the Clusterware tools - administrators and researchers can tailor environments to their own usage requirements without affecting other users and researchers. 
 
 ###Usability guides
-1. [Clusterware environment user guide](https://www.gitbook.com/book/alces-software/clusterware-environment-user-guide/details)
+1. [Clusterware environment user guide](https://www.gitbook.com/book/alces-software/clusterware-environment-user-guide/details){:target="_blank"}
 2. [Clusterware components: Alces Gridware](https://www.gitbook.com/book/alces-software/clusterware-components-gridware-guide/details)
 3. [Clusterware components: Modules](https://www.gitbook.com/book/alces-software/clusterware-components-modules/details)
 4. [Clusterware services: Gridscheduler compute cluster](https://www.gitbook.com/book/alces-software/clusterware-services-gridscheduler-user-guide/details)
