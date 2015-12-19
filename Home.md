@@ -29,9 +29,8 @@ Using the ClusterWare tools - administrators and researchers can tailor environm
 3. <a href="https://alces-software.gitbooks.io/clusterware-components-modules/content/" target="_blank">Working with GridWare Applications and running basic tasks</a>
 
 ####ClusterWare Service Guides
-
-1. <a href="https://alces-software.gitbooks.io/clusterware-services-gridscheduler-user-guide/content/" target="_blank">Working with an Open Gridscheduler based ClusterWare environment</a>
-2. <a href="#" target="_blank">Working with a Galaxy based ClusterWare environment</a>
+1. <a href="https://alces-software.gitbooks.io/clusterware-services-gridscheduler-user-guide/content/" target="_blank">Working with Open Gridscheduler in a ClusterWare environment</a>
+2. <a href="#" target="_blank">Working with Galaxy in a ClusterWare environment</a>
 
 ###Deployment guides
-* <a href="https://github.com/alces-software/clusterware-deployment-methods" target="_blank">ClusterWare deployment methods</a>
+1. <a href="https://github.com/alces-software/clusterware-deployment-methods" target="_blank">ClusterWare deployment methods</a>
