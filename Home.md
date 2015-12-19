@@ -21,7 +21,7 @@ Through the tools ClusterWare provides, installation and configuration of popula
 
 Using the ClusterWare tools - administrators and researchers can tailor environments to their own usage requirements without affecting other users and researchers. 
 
-###User guides
+###In Depth Guides
 
 ####ClusterWare Base Guides
 1. <a href="https://alces-software.gitbooks.io/clusterware-environment-user-guide/content/" target="_blank">Working with a ClusterWare environment</a>
