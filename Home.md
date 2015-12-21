@@ -25,7 +25,7 @@ Using the ClusterWare tools - administrators and researchers can tailor environm
 
 ####ClusterWare Base Guides
 1. <a href="https://alces-software.gitbooks.io/clusterware-environment-user-guide/content/" target="_blank">Working with a ClusterWare environment</a>
-2. <a href="https://alces-software.gitbooks.io/clusterware-components-gridware-guide/content/" target="_blank">Selecting and installing GridWare Applications across the cluster</a>
+2. <a href="https://alces-software.gitbooks.io/clusterware-gridware-applications/content/" target="_blank">Selecting and installing GridWare Applications across the cluster</a>
 3. <a href="https://alces-software.gitbooks.io/clusterware-navigating-applications/content/" target="_blank">Working with GridWare Applications and running basic tasks</a>
 
 ####ClusterWare Service Guides
