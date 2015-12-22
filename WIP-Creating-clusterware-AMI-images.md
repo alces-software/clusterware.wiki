@@ -2,7 +2,12 @@
 
 ## Provision the AMI
 
-Run the following commands on a clean "Centos 6 (with updates) HVM" AMI to create a simple cluster-capable AMI incorporating Alces Clusterware:
+Perform the following steps to create a simple cluster-capable AMI incorporating Alces Clusterware:
+
+* Create a blank instance using the "CentOS 6 (with updates) HVM" AMI
+* During the instance configuration wizard, create a secondary EBS volume and attach to `/dev/xvdb`
+
+Run the following commands on the newly created CentOS 6 machine: 
 
 ```bash
 yum -y update
@@ -43,6 +48,10 @@ sed -e 's/name:\ centos/name:\ alces/g' \
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
 chkconfig NetworkManager off
 yum clean all
+# prepare as publicly available AMI ( https://bugs.centos.org/view.php?id=6228#c20524 )
+# check root partition is mounted on /dev/xvda and EBS vol /dev/xvdb
+mkfs.ext4 /dev/xvdb 
+dd bs=65536 if=/dev/xvda of=/dev/xvdb
 ```
 
 This script is available as a [gist](https://gist.githubusercontent.com/mjtko/46da10e544e1611d296f) which can be executed with the one-shot command:
@@ -56,6 +65,13 @@ Finally, clear up all history:
 history -c
 logout
 ```
+
+Once the instance has been shut down - perform the following actions from the EC2 console: 
+
+* Detach both the root volume and EBS volume from the instance
+* Reattach the EBS volume and attach as `/dev/sda1`
+* From the `Instances` tab, select `Create Image` from your instance
+* From the `AMIs` tab, once creation has finished - modify the permissions to allow public access
 
 # Example user data for launching instances
 
