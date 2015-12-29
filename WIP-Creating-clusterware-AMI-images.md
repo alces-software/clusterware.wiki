@@ -46,7 +46,7 @@ sed -e 's/name:\ centos/name:\ alces/g' \
     -e 's/gecos:\ Cloud\ User/gecos:\ Alces\ Administrator/g' \
     -i /etc/cloud/cloud.cfg
 sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
-sed -e 's/s/root\ alces/root/g' -i /opt/clusterware/etc/setup-sshkey.rc
+sed -e 's/root\ alces/root/g' -i /opt/clusterware/etc/setup-sshkey.rc
 chkconfig NetworkManager off
 yum clean all
 # prepare as publicly available AMI ( https://bugs.centos.org/view.php?id=6228#c20524 )
