@@ -1,6 +1,6 @@
 # Create a basic CentOS 6 AMI with Alces Clusterware incorporated
 
-## Provision the AMI
+##Provision a CentOS 6 AMI
 
 Perform the following steps to create a simple cluster-capable AMI incorporating Alces Clusterware:
 
@@ -73,6 +73,60 @@ Once the instance has been shut down - perform the following actions from the EC
 * Reattach the EBS volume and attach as `/dev/sda1`
 * From the `Instances` tab, select `Create Image` from your instance
 * From the `AMIs` tab, once creation has finished - modify the permissions to allow public access
+
+##Provision a CentOS 7 AMI
+Perform the following steps to create a simple cluster-capable AMI incorporating Alces ClusterWare:
+
+* Create a blank instance using the "CentOS 7 (with updates) HVM" AMI
+* During the instance configuration wizard, create a secondary EBS volume and attach to `/dev/xvdb`
+
+Run the following commands on the newly created CentOS 7 machine (as root):
+
+```bash
+yum -y update
+yum -y install vim
+export alces_OS=el7
+curl -sL http://git.io/clusterware-installer | /bin/bash
+PATH=/opt/clusterware/bin:$PATH
+alces handler enable clusterable
+rm -rf /var/lib/cloud/
+mkdir /var/lib/cloud
+rm -fv /etc/ssh/ssh_host_*
+rm -rf /home/centos/*
+rm -rf /home/centos/.ssh
+rm -rf /root/*
+rm -rf /root/.ssh
+cat << 'EOF' > /etc/cloud/templates/hosts.rhel.tmpl
+# The following lines are desirable for IPv4 capable hosts
+127.0.0.1 ${fqdn} ${hostname}
+127.0.0.1 localhost.localdomain localhost
+127.0.0.1 localhost4.localdomain4 localhost4
+
+# The following lines are desirable for IPv6 capable hosts
+::1 ${fqdn} ${hostname}
+::1 localhost.localdomain localhost
+::1 localhost6.localdomain6 localhost6
+EOF
+echo 'manage_etc_hosts: true' >> /etc/cloud/cloud.cfg
+sed -e 's/name:\ centos/name:\ alces/g' \
+    -e 's/gecos:\ Cloud\ User/gecos:\ Alces\ Administrator/g' \
+    -i /etc/cloud/cloud.cfg
+sed -e 's/^SELINUX=enforcing.*/SELINUX=disabled/g' -i /etc/selinux/config
+sed -e 's/root\ alces/root/g' -i /opt/clusterware/etc/setup-sshkey.rc
+chkconfig NetworkManager off
+yum clean all
+# prepare as publicly available AMI ( https://bugs.centos.org/view.php?id=6228#c20524 )
+# check root partition is mounted on /dev/xvda and EBS vol /dev/xvdb
+mkfs.ext4 /dev/xvdb
+dd bs=65536 if=/dev/xvda of=/dev/xvdb
+```
+
+Shut the instance down - then perform the following actions from the EC2 console:
+
+* Detach both the root volume and EBS volume from the instance
+* Reattach the EBS volume and attach as `/dev/sda1`
+* From the `Instances` tab, select `Create Image` from your instance
+* From the `AMIs` tab, once creation has finished - modify the permissions to allow public access if required
 
 # Example user data for launching instances
 
