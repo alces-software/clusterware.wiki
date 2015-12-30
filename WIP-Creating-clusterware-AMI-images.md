@@ -1,4 +1,4 @@
-# Create a basic CentOS 6 AMI with Alces Clusterware incorporated
+# Create a basic CentOS 6/7 AMI with Alces Clusterware incorporated
 
 ##Provision a CentOS 6 AMI
 
