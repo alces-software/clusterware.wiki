@@ -16,7 +16,7 @@ export alces_OS=el6
 curl -sL http://git.io/clusterware-installer | /bin/bash
 PATH=/opt/clusterware/bin:$PATH
 alces handler enable clusterable
-alces handler enable clusterware-aws-compat
+alces handler enable clusterable-aws-compat
 alces handler enable cluster-gridware
 alces handler enable session-firewall
 alces handler enable cluster-nfs
@@ -89,6 +89,13 @@ export alces_OS=el7
 curl -sL http://git.io/clusterware-installer | /bin/bash
 PATH=/opt/clusterware/bin:$PATH
 alces handler enable clusterable
+alces handler enable clusterable-aws-compat
+alces handler enable cluster-gridware
+alces handler enable session-firewall
+alces handler enable cluster-nfs
+alces handler enable cluster-sge
+alces handler enable taskable
+alces session enable gnome
 rm -rf /var/lib/cloud/
 mkdir /var/lib/cloud
 rm -fv /etc/ssh/ssh_host_*
@@ -117,7 +124,7 @@ chkconfig NetworkManager off
 yum clean all
 # prepare as publicly available AMI ( https://bugs.centos.org/view.php?id=6228#c20524 )
 # check root partition is mounted on /dev/xvda and EBS vol /dev/xvdb
-mkfs.ext4 /dev/xvdb
+mkfs -t xfs /dev/xvdb
 dd bs=65536 if=/dev/xvda of=/dev/xvdb
 ```
 
