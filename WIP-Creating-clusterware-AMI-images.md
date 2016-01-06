@@ -10,6 +10,7 @@ Perform the following steps to create a simple cluster-capable AMI incorporating
 Run the following commands on the newly created CentOS 6 machine: 
 
 ```bash
+yum -y groupinstall "Development Tools"
 yum -y update
 yum -y install vim
 export alces_OS=el6
@@ -83,6 +84,7 @@ Perform the following steps to create a simple cluster-capable AMI incorporating
 Run the following commands on the newly created CentOS 7 machine (as root):
 
 ```bash
+yum -y groupinstall "Development Tools"
 yum -y update
 yum -y install vim
 export alces_OS=el7
