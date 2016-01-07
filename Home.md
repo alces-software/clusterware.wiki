@@ -21,17 +21,17 @@ Through the tools ClusterWare provides, installation and configuration of popula
 
 Using the ClusterWare tools - administrators and researchers can tailor environments to their own usage requirements without affecting other users and researchers. 
 
-###In Depth Guides
-
-####ClusterWare Base Guides
-1. <a href="https://alces-software.gitbooks.io/clusterware-environment-user-guide/content/" target="_blank">Working with a ClusterWare environment</a>
-2. <a href="https://alces-software.gitbooks.io/clusterware-gridware-applications/content/" target="_blank">Selecting and installing GridWare Applications across the cluster</a>
-3. <a href="https://alces-software.gitbooks.io/clusterware-navigating-applications/content/" target="_blank">Working with GridWare Applications and running basic tasks</a>
-4. <a href="https://alces-software.gitbooks.io/clusterware-sessions/content/" target="_blank">Creating and managing desktop sessions with Alces Sessions</a>
+##What's next?
+###Deploy a ClusterWare environment
+1. <a href="https://github.com/alces-software/clusterware-deployment-methods" target="_blank">ClusterWare deployment methods</a>
 
 ####ClusterWare Service Guides
 1. <a href="https://alces-software.gitbooks.io/clusterware-services-gridscheduler-user-guide/content/" target="_blank">Working with Open Gridscheduler in a ClusterWare environment</a>
 2. <a href="#" target="_blank">Working with Galaxy in a ClusterWare environment</a>
 
-###Deployment guides
-1. <a href="https://github.com/alces-software/clusterware-deployment-methods" target="_blank">ClusterWare deployment methods</a>
+###In Depth Guides
+####ClusterWare Base Guides
+1. <a href="https://alces-software.gitbooks.io/clusterware-environment-user-guide/content/" target="_blank">Working with a ClusterWare environment</a>
+2. <a href="https://alces-software.gitbooks.io/clusterware-gridware-applications/content/" target="_blank">Selecting and installing GridWare Applications across the cluster</a>
+3. <a href="https://alces-software.gitbooks.io/clusterware-navigating-applications/content/" target="_blank">Working with GridWare Applications and running basic tasks</a>
+4. <a href="https://alces-software.gitbooks.io/clusterware-sessions/content/" target="_blank">Creating and managing desktop sessions with Alces Sessions</a>
