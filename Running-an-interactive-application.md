@@ -2,7 +2,7 @@ How to run an interactive application using your ClusterWare environment.
 
 The following guide will: 
 * Gain an interactive session on one of the compute nodes
-* Run an application in the interactive session
+* Run the `memtester` application interactively 
 
 #Prerequisites 
 * [ClusterWare SGE compute node environment deployed](https://github.com/alces-software/clusterware-deployment-methods/wiki/AWS:-Deploy-an-SGE-on-demand-compute-cluster)
@@ -10,10 +10,10 @@ The following guide will:
 * `benchmark` Gridware depot installed
 
 ##Running an interactive application
-Once access has been gained to the ClusterWare login node - gain an interactive session on one of the compute nodes using the `qrsh` command: 
+Once access has been gained to the ClusterWare login node - gain an interactive session on one of the compute nodes, with all of that nodes resources using the `qrsh` command: 
 
 ```bahs
-[alces@login1(clusterware) ~]$ qrsh
+[alces@login1(clusterware) ~]$ qrsh -pe mpinodes-verbose 1
 Warning: Permanently added '[node1.clusterware.alces.network]:60692,[192.168.150.183]:60692' (ECDSA) to the list of known hosts.
                  +++++++++++++++++++++++++++++++++++++++++++++
                              Welcome to clusterware
