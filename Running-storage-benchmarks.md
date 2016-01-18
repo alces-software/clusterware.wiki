@@ -4,15 +4,11 @@ The following guide will detail how to run storage benchmarks on your cluster to
 * Write performance metrics to: 
   * Shared `/home` NFS storage
   * Local compute node scratch storage
-* Read performance metrics from: 
-  * Shared `/home` NFS storage
-  * Local compute node scratch storage
 
-The following guide will use both the `iozone` GridWare application, as well as the `dd` Linux utility to measure read and write performance of your ClusterWare environment.
+The following guide will use both the `iozone` GridWare application to benchmark the storage performance of your ClusterWare environment. 
 
 1. [Why should I measure the performance of my cluster?](#why-should-i-measure-the-performance-of-my-cluster)
 2. [Measuring write performance](#measuring-write-performance)
-3. [Measuring read performance](#measuring-read-performance)
 
 ##Why should I measure the performance of my cluster?
 Public and private Clouds enable you to provision many difference instance types, often suited to different types of workload - for example one type of instance may be significantly more geared towards memory-bound applications. 
@@ -30,28 +26,49 @@ The following prerequisites must have been met in order to follow this guide:
 * Administrator account access (`alces` user)
 
 ##Measuring write performance
-The following section will detail how to measure the write performance of both shared storage and local compute node scratch storage using both the `iozone` GridWare application and `dd` Linux utility. 
+The following section will detail how to measure the write performance of both shared storage and local compute node scratch storage using both the `iozone` GridWare application. To avoid caching effects - the total write should always be at least double the total available memory of the benchmarked machine (if possible). 
 
 ###Shared `/home` storage performance
-The following section will perform write performance tests from both the ClusterWare environment master/login node which hosts the shared `/home` users directory, as well as from a compute node/client. 
+The following section will detail how to perform storage benchmarks on the shared `/home` NFS area of your ClusterWare environment from a remote NFS client. 
 
-####Performance from ClusterWare login node
-#####Using the `iozone` GridWare application
-To begin - SSH to the login node of your ClusterWare environment as the administrator user and load the `iozone` GridWare application: 
+To begin - SSH to any of the available compute nodes in your environment, then load the `iozone` Gridware application, e.g.: 
 
 ```bash
-[alces@login1(awscluster) ~]$ module load apps/iozone
-apps/iozone/3.420/gcc-4.4.7
+[alces@node1(clusterware) ~]$ alces module load apps/iozone
+apps/iozone/3.420/gcc-4.8.5
  | -- libs/gcc/system
  |    * --> OK
  |
  OK
 ```
 
-Next - we will run the `iozone` GridWare application. The test will write a 1GB file to the `alces` user home directory from the cluster login node. 
+Next - run a single threaded IOZone test, preferably writing at least double the amount of total memory on the compute node, if the disk space is available in the shared `/home` NFS area. 
+
+Check the memory and available disk: 
 
 ```bash
-[alces-cluster@login1(awscluster) ~]$ iozone -a -s 1G -i0 -r 1M -d.
+[alces@node1(clusterware) ~]$ free -mh
+              total        used        free      shared  buff/cache   available
+Mem:           3.7G        111M        3.1G         16M        456M        3.4G
+Swap:            0B          0B          0B
+[alces@node1(clusterware) ~]$ df -h
+Filesystem                                     Size  Used Avail Use% Mounted on
+/dev/vda1                                       40G  3.7G   37G  10% /
+devtmpfs                                       1.9G     0  1.9G   0% /dev
+tmpfs                                          1.9G     0  1.9G   0% /dev/shm
+tmpfs                                          1.9G   17M  1.9G   1% /run
+tmpfs                                          1.9G     0  1.9G   0% /sys/fs/cgroup
+192.168.150.160:/home                           40G  4.0G   37G  10% /home
+192.168.150.160:/opt/gridware/depots/38730551   40G  4.0G   37G  10% /opt/gridware/depots/38730551
+tmpfs                                          380M     0  380M   0% /run/user/1000
+```
+
+We can see there is 40Gb available in the shared `/home` NFS directory, and 4GB total memory on the compute node. 
+
+Run the `iozone` Gridware application - optimising for your own ClusterWare environment. Change the `-s 8G` to suit your environment. 
+
+```bash
+[alces@node1(clusterware) ~]$ iozone -i 0 -e -r 1M -s 8G -t 1
 	Iozone: Performance Test of File I/O
 	        Version $Revision: 3.420 $
 		Compiled for 64 bit mode.
@@ -66,90 +83,89 @@ Next - we will run the `iozone` GridWare application. The test will write a 1GB 
 	             Fabrice Bacchella, Zhenghua Xue, Qin Li, Darren Sawyer,
 	             Vangel Bojaxhi, Ben England, Vikentsi Lapa.
 
-	Run began: Sat Jan  2 11:49:54 2016
+	Run began: Mon Jan 18 10:10:12 2016
 
-	Auto Mode
-	File size set to 1048576 KB
+	Include fsync in write timing
 	Record Size 1024 KB
-	Command line used: iozone -a -s 1G -i0 -r 1M -d.
+	File size set to 8388608 KB
+	Command line used: iozone -i 0 -e -r 1M -s 8G -t 1
 	Output is in Kbytes/sec
 	Time Resolution = 0.000001 seconds.
 	Processor cache size set to 1024 Kbytes.
 	Processor cache line size set to 32 bytes.
 	File stride size set to 17 * record size.
-                                                            random  random    bkwd   record   stride                                   
-              KB  reclen   write rewrite    read    reread    read   write    read  rewrite     read   fwrite frewrite   fread  freread
-         1048576    1024   25875  170946
+	Throughput test with 1 process
+	Each process writes a 8388608 Kbyte file in 1024 Kbyte records
+
+	Children see throughput for  1 initial writers 	=  363782.66 KB/sec
+	Parent sees throughput for  1 initial writers 	=  363772.88 KB/sec
+	Min throughput per process 			=  363782.66 KB/sec 
+	Max throughput per process 			=  363782.66 KB/sec
+	Avg throughput per process 			=  363782.66 KB/sec
+	Min xfer 					= 8388608.00 KB
+
+	Children see throughput for  1 rewriters 	=  351427.81 KB/sec
+	Parent sees throughput for  1 rewriters 	=  351421.89 KB/sec
+	Min throughput per process 			=  351427.81 KB/sec 
+	Max throughput per process 			=  351427.81 KB/sec
+	Avg throughput per process 			=  351427.81 KB/sec
+	Min xfer 					= 8388608.00 KB
+
+
+
+iozone test complete.
 ```
 
-Initial write speed (MB/sec) | Location | Test run
-:---: | :---: | :---:
-25.8 | Login node: `/home` | `iozone` write test
+The `Parent sees throughput for  1 initial writers` figure is the result to note down. 
 
-The important figure to note is the `write` column (e.g. `25875 Kbytes/sec`), which is the initial write speed with no cache enabled. Note this figure down for future reference. The instance type used for the above test was a `c4.large` instance. 
-
-This test can be performed multiple times to gain an average over time result.
-
-#####Using the `dd` Linux utility
-From the ClusterWare environment login node as the `alces` administrator user - we can use the `dd` Linux utility to test the write performance to the shared `/home` directory. 
-
-From the `alces` user home directory (`/home/alces`) - run the following command to write a single 1GB file, similar to the `iozone` application. 
+###Local compute node scratch performance
+From the compute node - navigate to the local scratch directory (`/tmp`) - and re-run the IOZone application, again optimising for the available space and memory, e.g.: 
 
 ```bash
-dd bs=1M count=1024 if=/dev/zero of=/home/alces/testfile conv=fdatasync
+[alces@node1(clusterware) tmp]$ iozone -i 0 -e -r 1M -s 8G -t 1
+	Iozone: Performance Test of File I/O
+	        Version $Revision: 3.420 $
+		Compiled for 64 bit mode.
+		Build: linux-AMD64 
 
-```
+	Contributors:William Norcott, Don Capps, Isom Crawford, Kirby Collins
+	             Al Slater, Scott Rhine, Mike Wisner, Ken Goss
+	             Steve Landherr, Brad Smith, Mark Kelly, Dr. Alain CYR,
+	             Randy Dunlap, Mark Montague, Dan Million, Gavin Brebner,
+	             Jean-Marc Zucconi, Jeff Blomberg, Benny Halevy, Dave Boone,
+	             Erik Habbinga, Kris Strecker, Walter Wong, Joshua Root,
+	             Fabrice Bacchella, Zhenghua Xue, Qin Li, Darren Sawyer,
+	             Vangel Bojaxhi, Ben England, Vikentsi Lapa.
 
-####Performance from ClusterWare compute node
-As the `alces` administrator user, SSH to any of the available compute nodes within your environment (or use `qrsh` if part of an SGE scheduler environment). 
+	Run began: Mon Jan 18 10:20:08 2016
 
-Repeat the `iozone` and `dd` commands used previously on the ClusterWare login node to repeat the tests on the chosen compute node. 
+	Include fsync in write timing
+	Record Size 1024 KB
+	File size set to 8388608 KB
+	Command line used: iozone -i 0 -e -r 1M -s 8G -t 1
+	Output is in Kbytes/sec
+	Time Resolution = 0.000001 seconds.
+	Processor cache size set to 1024 Kbytes.
+	Processor cache line size set to 32 bytes.
+	File stride size set to 17 * record size.
+	Throughput test with 1 process
+	Each process writes a 8388608 Kbyte file in 1024 Kbyte records
 
-#####Testing performance from multiple compute nodes in parallel
-The write performance of multiple compute nodes to the shared `/home` directory hosted on the ClusterWare login node can be tested using the `psdh` utility. 
+	Children see throughput for  1 initial writers 	=  359056.06 KB/sec
+	Parent sees throughput for  1 initial writers 	=  359046.27 KB/sec
+	Min throughput per process 			=  359056.06 KB/sec 
+	Max throughput per process 			=  359056.06 KB/sec
+	Avg throughput per process 			=  359056.06 KB/sec
+	Min xfer 					= 8388608.00 KB
 
-From your ClusterWare environment login node - run the following to run the `dd` write utility on each of the compute nodes: 
+	Children see throughput for  1 rewriters 	=  405812.44 KB/sec
+	Parent sees throughput for  1 rewriters 	=  405754.21 KB/sec
+	Min throughput per process 			=  405812.44 KB/sec 
+	Max throughput per process 			=  405812.44 KB/sec
+	Avg throughput per process 			=  405812.44 KB/sec
+	Min xfer 					= 8388608.00 KB
 
-```bash
-pdsh -g nodes 'dd bs=1M count=1024 if=/dev/zero of=/home/alces/testfile.$HOSTNAME conv=fdatasync'
-```
 
-##Measuring write performance
-The following section will detail how to measure the read performance of both shared storage and local compute node scratch storage using both the `iozone` GridWare application and `dd` Linux utility. 
 
-###Shared `/home` storage write performance
-The following section will perform write performance tests from both the ClusterWare environment master/login node which hosts the shared `/home` users directory, as well as from a compute node/client. 
-
-####Performance from ClusterWare login node
-#####Using the `iozone` GridWare application
-To begin - SSH to the login node of your ClusterWare environment as the administrator user and load the `iozone` GridWare application: 
-
-```bash
-[alces@login1(awscluster) ~]$ module load apps/iozone
-apps/iozone/3.420/gcc-4.4.7
- | -- libs/gcc/system
- |    * --> OK
- |
- OK
-```
-
-Next - we will run the `iozone` GridWare application. The test will write a 1GB file, then read it back from the cluster login node. 
-
-```bash
-```
-
-Initial write speed (MB/sec) | Location | Test run
-:---: | :---: | :---:
-25.8 | Login node: `/home` | `iozone` read test
-
-This test can be performed multiple times to gain an average over time result.
-
-#####Using the `dd` Linux utility
-From the ClusterWare environment login node as the `alces` administrator user - we can use the `dd` Linux utility to test the read performance to the shared `/home` directory. 
-
-From the `alces` user home directory (`/home/alces`) - run the following command to read a single 1GB file, similar to the `iozone` application. 
-
-```bash
-dd bs=1M count=1024 if=/dev/zero of=/home/alces/testfile conv=fdatasync
-
+iozone test complete.
 ```
